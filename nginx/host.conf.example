@@ -1,0 +1,21 @@
+# Add the Kittygram virtual host alongside the existing Taski virtual host.
+server {
+  listen 80;
+  server_name kittygram.example.com;
+  client_max_body_size 10m;
+
+  location / {
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_pass http://127.0.0.1:9000;
+  }
+}
+
+# Add these locations inside the existing virtual host that answers for the
+# public IP address. Leave its existing Taski locations in place.
+# location = /kittygram {
+#   return 302 https://kittygram.example.com/;
+# }
+# location ^~ /kittygram/ {
+#   return 302 https://kittygram.example.com/;
+# }
